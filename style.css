@@ -1,0 +1,55 @@
+      body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #fff1f2; /* Fundo rosa bem clarinho */
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Estilo das fotos em Polaroid */
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 45px 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            border-radius: 4px;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            z-index: 50;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Corações flutuantes no fundo */
+        .heart-bg {
+            position: fixed;
+            color: #fda4af; 
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-20vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* Animação suave de entrada */
+        .fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dedicado ao meu amorzinho</title>
+    
+    <!-- Tailwind CSS para o design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fontes do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="text-slate-800 min-h-screen pb-20">
+
+    <!-- Fundo de corações -->
+    <div id="hearts-container"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 relative z-10">
+        
+        <!-- Cabeçalho Principal -->
+        <header class="text-center fade-in">
+            <div class="flex justify-center items-center gap-4 mb-4">
+                <h1 class="text-5xl md:text-7xl text-rose-500 tracking-wide">Pedro</h1>
+                <i data-lucide="heart" class="text-rose-400 w-10 h-10 md:w-14 md:h-14 fill-rose-400 animate-pulse"></i>
+                <h1 class="text-5xl md:text-7xl text-rose-500 tracking-wide">Gabi</h1>
+            </div>
+            <p class="text-xl md:text-2xl text-rose-400 font-medium mt-2">Um poquinho de nós.</p>
+        </header>
+
+        <!-- SECÇÃO DA CARTA (Texto Grande) -->
+        <section class="mt-12 max-w-4xl mx-auto fade-in" style="animation-delay: 0.2s; animation-fill-mode: both;">
+            <div class="bg-white/80 backdrop-blur-md p-8 md:p-12 rounded-3xl shadow-sm border border-rose-100 relative">
+                <h2 class="text-3xl text-rose-500 mb-8 text-center cursive">Para o meu amor...</h2>
+                
+                <div class="space-y-5 text-gray-700 leading-relaxed text-lg text-justify font-medium">
+                    <p>
+                        Gabriela, confesso que escrever essa carta tem sido um desafio para mim há alguns dias, pois faltam palavras para descrever o meu amor por ti. Para ser sincero, cheguei a cogitar inventá-las, mas logo percebi que o verdadeiro amor não cabe no dicionário. Ele foge das regras linguísticas e se esconde na forma como o meu peito acelera ao lembrar de você e do seu sorriso, e na paz que eu sinto quando estou perto de ti. Na verdade, talvez eu não precise inventar palavras, mas devo usar todas elas para expressar o que eu sinto, e é por isso que sempre te elogio de uma forma diferente.
+
+                    </p>
+                    
+                    <p>
+                        Desde que voltamos a nos falar eu sabia que era você, pela primeira vez eu me senti acolhido, compreendido, eu encontrei alguém com quem eu poderia ser mais "eu", alguém com quem eu não tivesse que simplificar minhas ideias. De longe, de todas as coisas que eu admiro em você (são muitas), a nossa conexão intelectual é a que mais me chama atenção. Graças a Deus que há 3 anos atrás foi esta escola que eu escolhi. O prédio pode até ser uma miséria, mas compensa por você estar aqui.
+                    </p>
+                    
+                    <p>
+                        E é por tudo isso que você tem sido a melhor coisa que me aconteceu nos últimos dias, e eu não estou exagerando quando falo isso. Perto de você tudo fica mais belo e quente, como um dia de verão. Você faz tudo em mim se agitar, é a minha pulsão favorita. Todas as vezes que eu te beijo eu me sinto como naquele dia 17/03/2026, o nosso primeiro beijo (de muitos Rsrs). O meu único arrependimento foi ter demorado esse tempo todo para perceber o quão incrível você é. Se algum dia eu já desejei não estar como você, eu estava louco.
+                    </p>
+
+                    <p>
+                        Sabe, nesses dias me peguei preocupado com a gente e com o nosso futuro. Comecei a pensar muito sobre isso e, como costumo fazer nessas horas, fui ouvir música. Em uma das canções, o trecho dizia: "Fico a ver crescer as laranjeiras, temos uma vida inteira para colher e para plantar". Naquele exato momento, um alívio tomou conta de mim. O que eu quero te dizer com isso é que nada do que vivemos é vão. Nós já plantamos a semente do nosso amor, e tenho certeza de que colheremos os mais lindos frutos que a vida pode nos proporcionar. Laranjas não irão faltar. Laranjas significam Eu Te Amo.
+                    </p>
+                </div>
+
+                <div class="mt-10 text-right">
+                    <p class="text-rose-500 cursive text-3xl">Te amo. Te quero. Te vivo, Gabriela!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECÇÃO INTERATIVA DA GABI -->
+        <section class="mt-16 text-center fade-in flex flex-col items-center justify-center" style="animation-delay: 0.3s; animation-fill-mode: both;">
+            <p id="gabi-text" class="text-3xl text-rose-500 mb-4 cursive font-bold animate-bounce">Deixe a Gabi feliz!</p>
+            <div class="relative cursor-pointer select-none" id="gabi-container" onclick="clicarGabi()">
+                <!-- Adicionado fallback "onerror" caso a imagem demore a carregar, para não ficar um quadrado vazio -->
+                <img id="gabi-img" src="img/gabi1.png" onerror="this.src='https://placehold.co/200x200/ffe4e6/f43f5e?text=Gabi+Pixel'" alt="Gabi" class="w-48 md:w-56 h-auto rounded-3xl shadow-lg border-4 border-rose-300 hover:scale-105 transition-transform duration-300" style="image-rendering: auto;">
+                
+                <!-- Contentor para as partículas de coração -->
+                <div id="gabi-particles" class="absolute inset-0 pointer-events-none overflow-visible"></div>
+            </div>
+            <p class="text-sm text-rose-400 mt-2 font-medium">(Clique na Gabi 3 vezes)</p>
+        </section>
+
+        <!-- Contador de Tempo -->
+        <section class="mt-16 text-center fade-in" style="animation-delay: 0.4s; animation-fill-mode: both;">
+            <div class="inline-block bg-white/70 backdrop-blur-md rounded-3xl p-6 md:p-8 shadow-sm border border-rose-100">
+                <h2 class="text-3xl text-rose-500 mb-6">Juntos há...</h2>
+                <div class="flex flex-wrap justify-center gap-4 md:gap-8 text-rose-600">
+                    <div class="flex flex-col items-center">
+                        <span class="text-4xl md:text-5xl font-bold" id="days">0</span>
+                        <span class="text-sm uppercase tracking-wider mt-1 text-rose-400 font-bold">Dias</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-4xl md:text-5xl font-bold" id="hours">0</span>
+                        <span class="text-sm uppercase tracking-wider mt-1 text-rose-400 font-bold">Horas</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-4xl md:text-5xl font-bold" id="minutes">0</span>
+                        <span class="text-sm uppercase tracking-wider mt-1 text-rose-400 font-bold">Minutos</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-4xl md:text-5xl font-bold" id="seconds">0</span>
+                        <span class="text-sm uppercase tracking-wider mt-1 text-rose-400 font-bold">Segundos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeria de Fotos -->
+        <section class="mt-20 fade-in" style="animation-delay: 0.6s; animation-fill-mode: both;">
+            <h2 class="text-4xl text-center text-rose-500 mb-10">As Nossas Memórias 📸</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-10">
+                
+
+                <div class="polaroid transform rotate-2">
+                    <img src="img/primeira foto.jpeg" alt="Nós dois" class="w-full h-64 object-cover rounded-sm">
+                    <p class="text-center cursive text-2xl mt-4 text-gray-700">Nossa Primeira Foto Juntos</p>
+                </div>
+
+                <div class="polaroid transform -rotate-3">
+                    <img src="img/date.jpeg" alt="Nós dois" class="w-full h-64 object-cover rounded-sm">
+                    <p class="text-center cursive text-2xl mt-4 text-gray-700">Nosso Primeiro Encontro</p>
+                </div>
+
+                <div class="polaroid transform -rotate-1">
+                    <img src="img/dia_inesquecivel.jpeg" alt="Nós dois" class="w-full h-64 object-cover rounded-sm">
+                    <p class="text-center cursive text-2xl mt-4 text-gray-700">Um Dia Inesquecível</p>
+                </div>
+
+                <div class="polaroid transform rotate-3">
+                    <img src="img/beijo.jpeg" alt="Nós dois" class="w-full h-64 object-cover rounded-sm">
+                    <p class="text-center cursive text-2xl mt-4 text-gray-700">Um Beijinho Não Mata (no mato)</p>
+                </div>
+
+                <div class="polaroid transform -rotate-2">
+                    <img src="img/conexao.jpeg" alt="Nós dois" class="w-full h-64 object-cover rounded-sm">
+                    <p class="text-center cursive text-2xl mt-4 text-gray-700">Conexão</p>
+                </div>
+
+                <div class="polaroid transform -rotate-2">
+                    <img src="img/nos.jpeg" alt="Nós dois" class="w-full h-64 object-cover rounded-sm">
+                    <p class="text-center cursive text-2xl mt-4 text-gray-700">1000x Eu Te Amo!</p>
+                </div>
+
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializa os ícones
+            lucide.createIcons();
+
+            // ==========================================
+            // DATA DE INÍCIO DO NAMORO (Edite aqui!)
+            // Formato: Ano, Mês (0=Jan, 1=Fev...), Dia
+            // ==========================================
+            const dataInicio = new Date(2026, 2, 17); // 1 de Janeiro de 2023
+
+            function atualizarContador() {
+                const agora = new Date();
+                const diferenca = agora - dataInicio;
+
+                const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
+                const minutos = Math.floor((diferenca / 1000 / 60) % 60);
+                const segundos = Math.floor((diferenca / 1000) % 60);
+
+                document.getElementById('days').innerText = dias;
+                document.getElementById('hours').innerText = horas < 10 ? '0' + horas : horas;
+                document.getElementById('minutes').innerText = minutos < 10 ? '0' + minutos : minutos;
+                document.getElementById('seconds').innerText = segundos < 10 ? '0' + segundos : segundos;
+            }
+
+            atualizarContador();
+            setInterval(atualizarContador, 1000);
+
+            // ==========================================
+            // LÓGICA DA GABI INTERATIVA
+            // ==========================================
+            let gabiCliques = 0;
+            
+            // Tornamos a função global para o clique no HTML funcionar corretamente
+            window.clicarGabi = function() {
+                if (gabiCliques >= 3) return; // Se já está feliz, não faz mais nada
+                
+                gabiCliques++;
+                
+                // Pequeno efeito de "apertão" ao clicar
+                const img = document.getElementById('gabi-img');
+                img.style.transform = 'scale(0.95)';
+                setTimeout(() => img.style.transform = 'scale(1.05)', 150);
+
+                // Ao 3º clique, a magia acontece
+                if (gabiCliques === 3) {
+                    img.src = 'img/gabi2.png'; // Muda para a foto a sorrir
+                    
+                    // Adicionado fallback para se a segunda foto também demorar a carregar
+                    img.onerror = function() { this.src='https://placehold.co/200x200/ffe4e6/f43f5e?text=Gabi+Feliz!' };
+                    
+                    const texto = document.getElementById('gabi-text');
+                    texto.innerText = 'A Gabi está muito feliz! ❤️';
+                    texto.classList.remove('animate-bounce');
+                    
+                    // Dispara a explosão de corações
+                    dispararCoracoesGabi();
+                }
+            };
+
+            function dispararCoracoesGabi() {
+                const container = document.getElementById('gabi-particles');
+                for (let i = 0; i < 25; i++) {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'absolute';
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.transform = 'translate(-50%, -50%)';
+                    heart.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                    heart.style.zIndex = '50';
+                    
+                    // Cálculo para espalhar os corações em círculo
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 180 + 60;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance - 80;
+
+                    // Animação das partículas
+                    heart.animate([
+                        { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 1 },
+                        { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1.5) rotate(${Math.random() * 90 - 45}deg)`, opacity: 0 }
+                    ], {
+                        duration: 1000 + Math.random() * 800,
+                        easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
+                        fill: 'forwards'
+                    });
+
+                    container.appendChild(heart);
+                    
+                    // Limpa os corações do HTML depois da animação
+                    setTimeout(() => heart.remove(), 2000);
+                }
+            }
+
+            // ==========================================
+            // Lógica dos corações flutuantes no fundo
+            // ==========================================
+            const heartsContainer = document.getElementById('hearts-container');
+            
+            function criarCoracao() {
+                const coracao = document.createElement('div');
+                coracao.classList.add('heart-bg');
+                coracao.innerHTML = '❤️';
+                
+                coracao.style.left = Math.random() * 100 + 'vw';
+                
+                const duration = Math.random() * 4 + 4;
+                coracao.style.animationDuration = duration + 's';
+                
+                const size = Math.random() * 15 + 10;
+                coracao.style.fontSize = size + 'px';
+
+                heartsContainer.appendChild(coracao);
+
+                setTimeout(() => {
+                    coracao.remove();
+                }, duration * 1000);
+            }
+
+            setInterval(criarCoracao, 500);
+        });
+    </script>
+</body>
+</html>
